@@ -1,0 +1,4 @@
+# Local tooling only — the entry is game/, screenshots/ and main.ts.
+tools/
+out/
+out2/

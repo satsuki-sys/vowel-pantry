@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Pantry — a word game about spending vowels</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- How to play: the first thing a player sees, and the cover of the game. -->
+  <section id="screen-howto" class="screen">
+    <p class="kicker">A word game about spending vowels</p>
+    <h1>Vowel<br>Pantry</h1>
+    <p class="tagline">Every word on the shelf is missing its vowels. Put them back — but every vowel you spend comes out of one shared pantry.</p>
+
+    <ol class="rules">
+      <li><strong>Read the shelf.</strong> The consonants stay in order; the <span class="plus-demo">+</span> gaps are where vowels hide. <span class="example">B + LL can be BALL, BELL, BILL or BULL.</span></li>
+      <li><strong>Type a word and press Enter.</strong> A word that fits the shelf and spends vowels you still own lands on the shelf and scores.</li>
+      <li><strong>Mind the pantry.</strong> A, E, I, O and U are shared across all six shelves. Clear a shelf to restock, or pay points to restock early.</li>
+    </ol>
+
+    <div class="example-shelf" aria-label="Example shelf: B L L">
+      <span class="tile consonant">B</span><span class="gap">+</span><span class="tile consonant">L</span><span class="tile consonant">L</span>
+      <span class="example-arrow">→</span>
+      <span class="tile vowel">A</span><span class="found-word">BALL</span>
+      <span class="tile vowel">E</span><span class="found-word">BELL</span>
+    </div>
+
+    <p class="controls"><strong>Controls:</strong> type letters on the keyboard, <kbd>Enter</kbd> to serve a word, <kbd>Backspace</kbd> to undo a letter. Or click the vowel jars. Mouse works for every button.</p>
+    <p class="controls"><strong>Round:</strong> six shelves, 2 minutes 30 seconds on the clock. Find every word on a shelf for a bonus.</p>
+
+    <button id="start-button" class="big-button" type="button">Open the pantry</button>
+    <p class="fine">No sign-up, no network, no sound. Just you and the vowels.</p>
+  </section>
+
+  <!-- Play: one shelf at a time, the pantry always in sight. -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="play-head">
+      <div class="brand">Vowel Pantry</div>
+      <div class="meters">
+        <div class="meter"><span class="meter-label">Time</span><span id="timer" class="meter-value">2:30</span></div>
+        <div class="meter"><span class="meter-label">Score</span><span id="score" class="meter-value">0</span></div>
+        <div class="meter"><span class="meter-label">Shelf</span><span id="shelf-number" class="meter-value">1 / 6</span></div>
+      </div>
+    </header>
+
+    <nav id="shelf-dots" class="shelf-dots" aria-label="Shelves"></nav>
+
+    <div class="shelf-card">
+      <p class="shelf-prompt">Fill the gaps — the consonants stay in order:</p>
+      <div id="shelf-tiles" class="shelf-tiles" aria-label="Current shelf consonants"></div>
+      <p class="shelf-count"><span id="found-count">0</span> of <span id="shelf-total">0</span> words found on this shelf</p>
+      <div id="found-words" class="found-words"></div>
+    </div>
+
+    <div class="guess-row">
+      <label class="guess-label" for="guess-input">Your word</label>
+      <input id="guess-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="TYPE A WORD">
+      <button id="serve-button" class="serve-button" type="button">Serve it</button>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite">Type a word that fits the shelf, then press Enter.</p>
+
+    <div class="pantry">
+      <p class="pantry-title">The vowel pantry <span class="pantry-note">— click a jar to add its vowel</span></p>
+      <div id="pantry-tiles" class="pantry-tiles"></div>
+      <button id="restock-button" class="restock-button" type="button">Restock +2 of each (−10 pts)</button>
+    </div>
+
+    <div class="play-actions">
+      <button id="next-shelf-button" class="action-button" type="button">Next shelf →</button>
+      <button id="howto-button" class="action-button" type="button">How to play</button>
+      <button id="finish-button" class="action-button" type="button">Finish round</button>
+    </div>
+  </section>
+
+  <!-- End of round: score, and every word found and missed. -->
+  <section id="screen-end" class="screen" hidden>
+    <p class="kicker">The pantry is closed</p>
+    <h1 class="end-title">Round over</h1>
+    <p class="end-score"><span id="final-score">0</span> points</p>
+    <p class="end-summary"><span id="final-found">0</span> of <span id="final-total">0</span> words found · <span id="final-best">—</span></p>
+    <div id="recap" class="recap"></div>
+    <button id="again-button" class="big-button" type="button">Play again</button>
+    <p class="fine">Same pantry, new shelves. The vowels never learn.</p>
+  </section>
+
+</main>
+<p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
